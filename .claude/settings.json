@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/scripts/check.sh)",
+      "Edit(/.claude/settings.json)",
+      "Bash(codesign *--sign *)",
+      "Bash(codesign *-s *)",
+      "Bash(*SIGNING_IDENTITY=*)",
+      "Bash(*notarytool submit *)",
+      "Bash(*stapler staple *)",
+      "Bash(*scripts/release.sh*)",
+      "Bash(gh release create *)",
+      "Bash(gh release upload *)",
+      "Bash(gh release edit *)",
+      "Bash(gh release delete *)",
+      "Bash(gh release delete-asset *)",
+      "Bash(gh repo create *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh repo edit *--visibility*)",
+      "Bash(*scripts/github-settings.sh*)"
+    ]
+  }
+}
