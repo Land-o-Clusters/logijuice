@@ -2,11 +2,19 @@
 
 What is true NOW. Replace §0 in place and never stack banners. Rules that hold always are in `LAWS.md`.
 
-## §0 Current state (2026-10-18 21:30 UTC, flushed for a clear)
+## §0 Current state (2026-12-27 04:06 UTC)
 
-**Phase:** v1 is released and in use. [v0.1.2](https://github.com/Land-o-Clusters/logijuice/releases/tag/v0.1.2) is
-the latest (2026-10-18, owner's yes). Plan Task 19 Steps 3 (manual checklist) and 4 (final commit) are still open.
+**Phase:** [v0.1.3](https://github.com/Land-o-Clusters/logijuice/releases/tag/v0.1.3) is the latest release.
+Plan Task 19 Steps 3 (manual checklist) and 4 (final commit) are still open.
 They close when checklist rows #4, #5, #6, #15 and #8 pass on hardware. No code work is pending.
+
+**Release 0.1.3 (build 4, `2763d32`)** strips debug information before signing the app, CLI and widget.
+All 182 Swift tests passed. The extracted app passed deep signature verification and ran for 45 seconds.
+The widget extension was present. The menu bar icon still needs a visual check on this build.
+
+The public zip matches the cask (SHA-256 `666233f81977b9867f0f3d5c5b001dfdfb5876de5f93b41f9863d5fc2992953b`).
+`scripts/release.sh --verify-zip` passed on all 39 entries. Zip links for 0.1.0, 0.1.1 and 0.1.2 return 404.
+Their release notes and tags remain available. Homebrew fetch and audit are pending for 0.1.3.
 
 **What 0.1.2 added (2026-10-18, owner asked):** `StatusItemWatchdog` re-adds the menu bar item when macOS parks it
 off-screen. That was seen at (-1, 1428) after 4 days up, and a relaunch fixed it then. The dropdown now:
@@ -34,7 +42,7 @@ the sync file's optional `forgotten` map (schema still 1). The Forget work came 
 - **Not verified:** a device forgotten on one Mac dropping on another, and a real off-screen item being re-added
   (only unit tests and the debug-menu re-add exercise that).
 
-**In flight:**
+**Historical handoff (2026-10-18):**
 - Branch `main` = `origin/main` (0 ahead, 0 behind) at the commit adding this banner. `git status --porcelain` is
   empty in every worktree.
 - Worktrees:
