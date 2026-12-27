@@ -1,6 +1,6 @@
 cask "logijuice" do
-  version "0.1.2"
-  sha256 "ada6e69f57c0f79bda6ae01b2c19f3d5f16a0e40a14814efe9130700a21c5386"
+  version "0.1.3"
+  sha256 "666233f81977b9867f0f3d5c5b001dfdfb5876de5f93b41f9863d5fc2992953b"
 
   url "https://github.com/Land-o-Clusters/logijuice/releases/download/v#{version}/LogiJuice-#{version}.zip"
   name "LogiJuice"

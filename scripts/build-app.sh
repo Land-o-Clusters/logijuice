@@ -6,8 +6,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
-VERSION="${LOGIJUICE_VERSION:-0.1.2}"
-BUILD_NUMBER="${LOGIJUICE_BUILD_NUMBER:-3}"
+VERSION="${LOGIJUICE_VERSION:-0.1.3}"
+BUILD_NUMBER="${LOGIJUICE_BUILD_NUMBER:-4}"
 SIGNING_IDENTITY="${SIGNING_IDENTITY:--}"
 ARCH_FLAGS=(--arch arm64 --arch x86_64)
 # Shortcuts actions only run in an app with a Team ID, so they're built only into signed apps.
@@ -69,6 +69,8 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/bin"
 cp "$BIN/LogiJuice" "$APP/Contents/MacOS/LogiJuice"
 cp "$BIN/logijuice-cli" "$APP/Contents/Resources/bin/logijuice"
 chmod 0755 "$APP/Contents/Resources/bin/logijuice"
+# Remove debug maps with absolute object paths from the copies before signing.
+xcrun strip -S "$APP/Contents/MacOS/LogiJuice" "$APP/Contents/Resources/bin/logijuice"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 [[ "$APP_INTENTS" == 1 ]] && cp -R "$AI/out/Metadata.appintents" "$APP/Contents/Resources/Metadata.appintents"
@@ -100,6 +102,7 @@ if [[ "$HAS_WIDGET" == 1 ]]; then
   APPEX="$APP/Contents/PlugIns/LogiJuiceWidgetExtension.appex"
   mkdir -p "$APPEX/Contents/MacOS"
   cp "$BIN/LogiJuiceWidgetExtension" "$APPEX/Contents/MacOS/LogiJuiceWidgetExtension"
+  xcrun strip -S "$APPEX/Contents/MacOS/LogiJuiceWidgetExtension"
   cp WidgetExtension/Info.plist "$APPEX/Contents/Info.plist"
   plutil -replace CFBundleShortVersionString -string "$VERSION" "$APPEX/Contents/Info.plist"
   plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$APPEX/Contents/Info.plist"
